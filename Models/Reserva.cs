@@ -3,19 +3,25 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PortalInmobiliario.Models
 {
-    [Table("Reserva")] // 👈 tabla singular
+    [Table("Reserva")] // nombre de la tabla singular
     public class Reserva
     {
+        [Key]
         public int Id { get; set; }
-        public int InmuebleId { get; set; }
-        public string UsuarioId { get; set; } = string.Empty;
 
         [Required]
-        public DateTime FechaExpiracion { get; set; }
+        public int InmuebleId { get; set; }
+
+        [Required]
+        public string UsuarioId { get; set; } = string.Empty;
 
         [Required]
         public DateTime FechaCreacion { get; set; }
 
+        [Required]
+        public DateTime FechaExpiracion { get; set; }
+
+        // Relación opcional con Inmueble
         public Inmueble? Inmueble { get; set; }
     }
 }

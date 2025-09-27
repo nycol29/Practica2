@@ -1,6 +1,12 @@
 @model PortalInmobiliario.Models.Inmueble
+@inject PortalInmobiliario.Data.ApplicationDbContext dbContext
+
 @{
     ViewData["Title"] = "Detalle del Inmueble";
+
+    // Verificar si hay reserva activa
+    var reservaActiva = dbContext.Reserva
+        .Any(r => r.InmuebleId == Model.Id && r.FechaExpiracion > DateTime.UtcNow);
 }
 
 <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
@@ -47,7 +53,7 @@
         </form>
 
         <!-- Botón Reservar ahora solo si no hay reserva activa -->
-        @if (!(Model.Reservas?.Any(r => r.FechaExpiracion > DateTime.Now) ?? false))
+        @if (!reservaActiva)
         {
             <form asp-controller="Reserva" asp-action="Reservar" method="post">
                 <input type="hidden" name="InmuebleId" value="@Model.Id" />

@@ -1,12 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 using PortalInmobiliario.Data;
 using PortalInmobiliario.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PortalInmobiliario.Controllers
 {
+    [Authorize] // solo usuarios autenticados pueden reservar
     public class ReservaController : Controller
     {
         private readonly ApplicationDbContext _context;
+
         public ReservaController(ApplicationDbContext context)
         {
             _context = context;
@@ -15,18 +18,17 @@ namespace PortalInmobiliario.Controllers
         [HttpPost]
         public IActionResult Reservar(int InmuebleId)
         {
-            var inmueble = _context.Inmueble
-                .Where(i => i.Id == InmuebleId)
-                .FirstOrDefault();
-
+            var inmueble = _context.Inmueble.FirstOrDefault(i => i.Id == InmuebleId);
             if (inmueble == null)
             {
                 TempData["ErrorMessage"] = "Inmueble no encontrado.";
                 return RedirectToAction("Detalle", "Catalogo", new { id = InmuebleId });
             }
 
-            bool reservaActiva = _context.Reservas.Any(r => r.InmuebleId == InmuebleId &&
-                r.FechaExpiracion > DateTime.Now);
+            bool reservaActiva = _context.Reserva.Any(r =>
+                r.InmuebleId == InmuebleId &&
+                r.FechaExpiracion > DateTime.UtcNow
+            );
 
             if (reservaActiva)
             {
@@ -37,11 +39,12 @@ namespace PortalInmobiliario.Controllers
             var reserva = new Reserva
             {
                 InmuebleId = InmuebleId,
-                FechaCreacion = DateTime.Now,
-                FechaExpiracion = DateTime.Now.AddHours(48)
+                UsuarioId = User.Identity.Name, // asigna usuario logueado
+                FechaCreacion = DateTime.UtcNow,
+                FechaExpiracion = DateTime.UtcNow.AddHours(48)
             };
 
-            _context.Reservas.Add(reserva);
+            _context.Reserva.Add(reserva);
             _context.SaveChanges();
 
             TempData["SuccessMessage"] = "Reserva realizada por 48 horas.";

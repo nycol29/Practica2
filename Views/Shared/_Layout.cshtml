@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@inject PortalInmobiliario.Data.ApplicationDbContext Context
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -9,9 +12,9 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Portal Inmobiliario</a>
+                <a class="navbar-brand text-dark" asp-area="" asp-controller="Home" asp-action="Index">Portal Inmobiliario</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -19,17 +22,35 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Catalogo" asp-action="Index">Catálogo</a>
+                            <a class="nav-link text-dark" asp-controller="Catalogo" asp-action="Index">Catálogo</a>
                         </li>
-                    </ul>
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <!-- Eliminamos login y registro para que no dependa de Identity -->
-                        <li class="nav-item">
-                            <span class="nav-link">Bienvenido al Portal Inmobiliario</span>
-                        </li>
+
+                        @* 🔹 Atajo al último inmueble visitado *@
+                        @{
+                            var session = HttpContextAccessor.HttpContext.Session;
+                            var ultimoId = session.GetInt32("UltimoInmuebleId");
+                            string titulo = null;
+                            if (ultimoId != null)
+                            {
+                                var inmueble = Context.Inmueble.Find(ultimoId);
+                                if (inmueble != null)
+                                {
+                                    titulo = inmueble.Titulo;
+                                }
+                            }
+                        }
+                        @if (ultimoId != null && titulo != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-warning text-dark" 
+                                   asp-controller="Catalogo" asp-action="Detalle" asp-route-id="@ultimoId">
+                                    Volver a @titulo
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -40,7 +61,7 @@
         @RenderBody()
     </div>
 
-    <footer class="bg-dark text-light text-center py-3 mt-5">
+    <footer class="bg-light text-dark text-center py-3 mt-5">
         &copy; @DateTime.Now.Year - Portal Inmobiliario
     </footer>
 
