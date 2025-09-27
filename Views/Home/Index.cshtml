@@ -1,0 +1,26 @@
+﻿@model IEnumerable<PortalInmobiliario.Models.Inmueble>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Catálogo de Inmuebles</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var inmueble in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@inmueble.Imagen ??  class="card-img-top" alt="@inmueble.Titulo">
+                    <div class="card-body">
+                        <h5 class="card-title">@inmueble.Titulo</h5>
+                        <p class="card-text">
+                            <strong>Código:</strong> @inmueble.Codigo <br />
+                            <strong>Ciudad:</strong> @inmueble.Ciudad <br />
+                            <strong>Dirección:</strong> @inmueble.Direccion <br />
+                            <strong>Precio:</strong> @inmueble.Precio.ToString("C")
+                        </p>
+                        <a asp-controller="Visita" asp-action="Create" asp-route-inmuebleId="@inmueble.Id" class="btn btn-primary me-2">Agendar Visita</a>
+                        <a asp-controller="Reserva" asp-action="Create" asp-route-inmuebleId="@inmueble.Id" class="btn btn-success">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
