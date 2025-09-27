@@ -1,0 +1,22 @@
+@model PortalInmobiliario.Models.Inmueble
+@{
+    ViewData["Title"] = "Detalle del Inmueble";
+}
+
+<div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+    <img src="@Model.Imagen ??  class="card-img-top mb-3" alt="@Model.Titulo">
+    <div class="card-body">
+        <h3 class="card-title">@Model.Titulo</h3>
+        <p class="card-text">
+            <strong>Código:</strong> @Model.Codigo <br />
+            <strong>Tipo:</strong> @Model.Tipo <br />
+            <strong>Ciudad:</strong> @Model.Ciudad <br />
+            <strong>Dirección:</strong> @Model.Direccion <br />
+            <strong>Dormitorios:</strong> @Model.Dormitorios <br />
+            <strong>Baños:</strong> @Model.Banos <br />
+            <strong>Metros:</strong> @Model.MetrosCuadrados m² <br />
+            <strong>Precio:</strong> @Model.Precio.ToString("C")
+        </p>
+        <a asp-controller="Visita" asp-action="Create" asp-route-inmuebleId="@Model.Id" class="btn btn-primary w-100">Agendar Visita</a>
+    </div>
+</div>
