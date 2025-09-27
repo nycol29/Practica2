@@ -289,3 +289,4 @@ C:\Users\NYCOL\Downloads\LifeHub (1)\PRACTICA2\obj\Debug\net9.0\compressed\nezrq
 C:\Users\NYCOL\Downloads\LifeHub (1)\PRACTICA2\obj\Debug\net9.0\compressed\v0zgfp0y55-87fc7y1x7t.gz
 C:\Users\NYCOL\Downloads\LifeHub (1)\PRACTICA2\obj\Debug\net9.0\compressed\yfc7ypekbg-mlv21k5csn.gz
 C:\Users\NYCOL\Downloads\LifeHub (1)\PRACTICA2\obj\Debug\net9.0\PRACTICA2.csproj.Up2Date
+C:\Users\NYCOL\Downloads\LifeHub (1)\PRACTICA2\obj\Debug\net9.0\PRACTICA2.sourcelink.json

@@ -29,9 +29,11 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Página inicial ahora es Catalogo/Index
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Catalogo}/{action=Index}/{id?}");
+
 app.MapRazorPages();
 
 app.Run();

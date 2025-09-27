@@ -4,7 +4,7 @@
 }
 
 <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
-    <img src="@Model.Imagen ??  class="card-img-top mb-3" alt="@Model.Titulo">
+    <img src="@Model.Imagen" class="card-img-top mb-3" alt="@Model.Titulo" />
     <div class="card-body">
         <h3 class="card-title">@Model.Titulo</h3>
         <p class="card-text">
@@ -17,6 +17,46 @@
             <strong>Metros:</strong> @Model.MetrosCuadrados m² <br />
             <strong>Precio:</strong> @Model.Precio.ToString("C")
         </p>
-        <a asp-controller="Visita" asp-action="Create" asp-route-inmuebleId="@Model.Id" class="btn btn-primary w-100">Agendar Visita</a>
+
+        <!-- Mensajes de éxito/error -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+        }
+
+        <!-- Formulario Agendar Visita -->
+        <form asp-controller="Visita" asp-action="Agendar" method="post" class="mb-3">
+            <input type="hidden" name="InmuebleId" value="@Model.Id" />
+            <div class="mb-2">
+                <label>Fecha Inicio</label>
+                <input type="datetime-local" name="FechaInicio" class="form-control" required />
+            </div>
+            <div class="mb-2">
+                <label>Fecha Fin</label>
+                <input type="datetime-local" name="FechaFin" class="form-control" required />
+            </div>
+            <div class="mb-2">
+                <label>Notas</label>
+                <textarea name="Notas" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Agendar Visita</button>
+        </form>
+
+        <!-- Botón Reservar ahora solo si no hay reserva activa -->
+        @if (!(Model.Reservas?.Any(r => r.FechaExpiracion > DateTime.Now) ?? false))
+        {
+            <form asp-controller="Reserva" asp-action="Reservar" method="post">
+                <input type="hidden" name="InmuebleId" value="@Model.Id" />
+                <button type="submit" class="btn btn-success w-100">Reservar ahora (48h)</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-info">Ya existe una reserva activa para este inmueble.</div>
+        }
     </div>
 </div>
